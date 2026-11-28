@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="Book.console/Book.console.csproj" Id="766510be-1954-41e9-9a92-020c110ee669" />
+  <Project Path="Book.model/Book.model.csproj" />
+  <Project Path="Book.winform/Book.winform.csproj" />
+  <Project Path="BusinessLogic/Book.BusinessLogic.csproj" Id="97c45fde-9386-4f47-9e58-289351cc68e8" />
+  <Project Path="CompositionRoot/CompositionRoot.csproj" Id="faa0c6a9-32a8-4d01-a073-6a55e71505f6" />
+  <Project Path="DataAccessLayer/DataAccessLayer.csproj" Id="c22d6e5c-2fd6-42fc-a864-666e1a66caca" />
+  <Project Path="Presenter/Presenter.csproj" Id="fb5a8706-06ca-49a6-a408-adceaf098593" />
+  <Project Path="Shared/Shared.csproj" Id="eb4dd2a8-1e12-490e-bb70-3921fe18e09a" />
+</Solution>
