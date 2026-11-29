@@ -7,4 +7,5 @@
   <Project Path="DataAccessLayer/DataAccessLayer.csproj" Id="c22d6e5c-2fd6-42fc-a864-666e1a66caca" />
   <Project Path="Presenter/Presenter.csproj" Id="fb5a8706-06ca-49a6-a408-adceaf098593" />
   <Project Path="Shared/Shared.csproj" Id="eb4dd2a8-1e12-490e-bb70-3921fe18e09a" />
+  <Project Path="WpfLibrary/WpfLibrary.csproj" Id="02430616-62a4-4630-b9ee-49919a179fa2" />
 </Solution>
