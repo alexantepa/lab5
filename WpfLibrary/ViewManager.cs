@@ -17,7 +17,6 @@ namespace WpfLibrary
             if (openedViews.ContainsKey(viewModel)) return;
 
             ViewBase view;
-            bool modal = false;
 
             if (viewModel is MainViewModel)
             {
@@ -27,17 +26,14 @@ namespace WpfLibrary
             else if (viewModel is BookEditViewModel)
             {
                 view = new BookEditWindow();
-                modal = true;
             }
             else if (viewModel is ResultViewModel)
             {
                 view = new ResultWindow();
-                modal = true;
             }
             else if (viewModel is BasketViewModel)
             {
                 view = new ResultWindow();
-                modal = true;
             }
             else
             {
@@ -54,8 +50,7 @@ namespace WpfLibrary
             if (viewModel is not MainViewModel && mainWindow != null)
                 view.Owner = mainWindow;
 
-            if (modal) view.ShowDialog();
-            else view.Show();
+            view.Show();
         }
     }
 }

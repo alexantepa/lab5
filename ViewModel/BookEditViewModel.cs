@@ -14,7 +14,11 @@ namespace ViewModel
         public BookDTO EditedBook
         {
             get => editedBook;
-            set { editedBook = value; OnPropertyChanged(); }
+            set 
+            { 
+                editedBook = value; 
+                OnPropertyChanged(); 
+            }
         }
 
         public RelayCommand SaveCommand { get; }
@@ -43,7 +47,6 @@ namespace ViewModel
                 return;
             }
 
-            // Передаём в бизнес-логику DTO со значениями из формы.
             if (isNew) model.AddBook(EditedBook.Copy());
             else model.UpdateBook(EditedBook.Copy());
 

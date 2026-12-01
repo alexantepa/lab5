@@ -1,14 +1,9 @@
-﻿using Shared;
-using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Book.BusinessLogic;
+using DataAccessLayer;
+using Ninject;
+using Shared;
 using System.Windows;
 using ViewModel;
-using Book.BusinessLogic;
-using DataAccessLayer;
 
 namespace WpfLibrary
 {
@@ -25,15 +20,15 @@ namespace WpfLibrary
         {
             base.OnStartup(e);
 
-            dbContext = new AppDbContext();
-            var repository = new EntityRepository<Book.model.Book>(dbContext);
-            var logic = new Book.businessLogic.Logic(repository);
-            IModel model = new BookModelFacade(logic);
+            using (var kernel = new StandardKernel(new SimpleConfigModule()))
+            {
+                IModel model = kernel.Get<IModel>();
 
-            viewManager = new ViewManager();
-            viewModelManager = new ViewModelManager(model);
-            viewModelManager.ViewModelReady += viewManager.Show;
-            viewModelManager.Start();
+                viewManager = new ViewManager();
+                viewModelManager = new ViewModelManager(model);
+                viewModelManager.ViewModelReady += viewManager.Show;
+                viewModelManager.Start();
+            }
         }
 
         protected override void OnExit(ExitEventArgs e)

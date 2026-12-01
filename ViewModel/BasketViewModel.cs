@@ -15,10 +15,8 @@ namespace ViewModel
             private set 
             { 
                 basket = value; 
-                OnPropertyChanged(nameof(Basket));
-                OnPropertyChanged(nameof(ResultText));
+                OnPropertyChanged();
             }
-
         }
 
         public string ResultText
@@ -47,7 +45,11 @@ namespace ViewModel
             this.model = model;
             this.basket = basket;
 
-            ClearCommand = new RelayCommand(() => { model.ClearBasket(); Basket = model.GetBasket(); });
+            ClearCommand = new RelayCommand(() => 
+            { 
+                model.ClearBasket(); 
+                Basket = model.GetBasket(); 
+            });
             CloseCommand = new RelayCommand(RequestClose);
 
             model.BasketChanged += OnBasketChanged;

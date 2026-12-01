@@ -14,7 +14,6 @@ namespace ViewModel
         public ObservableCollection<BookDTO> Books { get; } = new();
         public ObservableCollection<GenreGroupDTO> GenreGroups { get; } = new();
         public BusketDTO Basket { get; private set; } = new();
-        public bool IsGrouped { get; private set; }
 
         public BookDTO? SelectedBook
         {
@@ -32,7 +31,11 @@ namespace ViewModel
         public string SearchAuthor
         {
             get => searchAuthor;
-            set { searchAuthor = value; OnPropertyChanged(); }
+            set 
+            { 
+                searchAuthor = value; 
+                OnPropertyChanged(); 
+            }
         }
 
         public RelayCommand AddBookCommand { get; }
@@ -53,6 +56,7 @@ namespace ViewModel
         public MainViewModel(IModel model)
         {
             this.model = model;
+
             AddBookCommand = new RelayCommand(() => EditRequested?.Invoke(null));
             EditBookCommand = new RelayCommand(() => EditRequested?.Invoke(SelectedBook?.Copy()), () => SelectedBook != null);
             DeleteBookCommand = new RelayCommand(DeleteSelectedBook, () => SelectedBook != null);
@@ -76,7 +80,6 @@ namespace ViewModel
             Books.Clear();
             foreach (BookDTO book in books)
                 Books.Add(book);
-            OnPropertyChanged(nameof(IsGrouped));
         }
 
         private void LoadBooks() => OnBooksChanged(model.GetBooks());
