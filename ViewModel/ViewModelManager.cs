@@ -1,10 +1,38 @@
-﻿using System;
+﻿using Shared;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace ViewModel
 {
-    internal class ViewModelManager
+    public class ViewModelManager
     {
+        private readonly IModel model;
+        public event Action<ViewModelBase>? ViewModelReady;
+
+        public ViewModelManager(IModel model)
+        {
+            this.model = model;
+        }
+
+        public void Start()
+        {
+            MainViewModel main = new(model);
+            main.EditRequested += OpenBookEditor;
+            main.BasketRequested += OpenBasket;
+            ViewModelReady?.Invoke(main);
+        }
+
+        private void OpenBookEditor(BookDTO? book)
+        {
+            BookEditViewModel editor = new(model, book);
+            ViewModelReady?.Invoke(editor);
+        }
+
+        private void OpenBasket(BusketDTO basket)
+        {
+            BasketViewModel viewModel = new(model, basket);
+            ViewModelReady?.Invoke(viewModel);
+        }
     }
 }

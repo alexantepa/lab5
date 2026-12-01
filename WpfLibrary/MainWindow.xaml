@@ -24,15 +24,15 @@
         </Grid.RowDefinitions>
 
         <WrapPanel Grid.Row="0" Orientation="Horizontal">
-            <Button Content="Добавить" Command="{Binding}" Margin="5"/>
-            <Button Content="Изменить" Command="{Binding}" Margin="5"/>
-            <Button Content="Удалить" Command="{Binding}" Margin="5"/>
-            <Button Content="В корзину" Command="{Binding}" Margin="5"/>
-            <Button Content="Сортировка по цене" Command="{Binding}" Margin="5"/>
-            <Button Content="Группировка по жанрам" Command="{Binding}" Margin="5"/>
-            <Button Content="Корзина" Command="{Binding}" Margin="5"/>
-            <Button Content="Очистить корзину" Command="{Binding}" Margin="5"/>
-            <Button Content="Закрыть" Command="{Binding}" Margin="5"/>
+            <Button Content="Добавить" Command="{Binding AddBookCommand}" Margin="5"/>
+            <Button Content="Изменить" Command="{Binding EditBookCommand}" Margin="5"/>
+            <Button Content="Удалить" Command="{Binding DeleteBookCommand}" Margin="5"/>
+            <Button Content="В корзину" Command="{Binding AddToBasketCommand}" Margin="5"/>
+            <Button Content="Сортировка по цене" Command="{Binding SortByPriceCommand}" Margin="5"/>
+            <Button Content="Группировка по жанрам" Command="{Binding GroupByGenreCommand}" Margin="5"/>
+            <Button Content="Корзина" Command="{Binding ViewBasketCommand}" Margin="5"/>
+            <Button Content="Очистить корзину" Command="{Binding ClearBasketCommand}" Margin="5"/>
+            <Button Content="Закрыть" Command="{Binding CloseCommand}" Margin="5"/>
         </WrapPanel>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="5">
