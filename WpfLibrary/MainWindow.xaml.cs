@@ -20,6 +20,9 @@ namespace WpfLibrary
     /// </summary>
     public partial class MainWindow : ViewBase
     {
-        public MainWindow() => InitializeComponent();
+        public MainWindow()
+        {
+            InitializeComponent();
+        }
     }
 }

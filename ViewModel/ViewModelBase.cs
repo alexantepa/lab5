@@ -6,7 +6,7 @@ using System.Text;
 
 namespace ViewModel
 {
-    public class ViewModelBase: INotifyPropertyChanged
+    public abstract class ViewModelBase: INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
         public event Action? CloseRequested;

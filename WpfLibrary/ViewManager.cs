@@ -29,7 +29,7 @@ namespace WpfLibrary
                 view = new BookEditWindow();
                 modal = true;
             }
-            else if (viewModel is ResultWindow)
+            else if (viewModel is BasketViewModel)
             {
                 view = new ResultWindow();
                 modal = true;
@@ -41,7 +41,10 @@ namespace WpfLibrary
 
             openedViews.Add(viewModel, view);
             view.Attach(viewModel);
-            view.Closed += (_, _) => openedViews.Remove(viewModel);
+            view.Closed += (_, _) =>
+            {
+                openedViews.Remove(viewModel);
+            };
 
             if (viewModel is not MainViewModel && mainWindow != null)
                 view.Owner = mainWindow;

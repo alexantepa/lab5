@@ -17,7 +17,10 @@ namespace ViewModel
         }
 
         public event EventHandler? CanExecuteChanged;
-        public bool CanExecute(object? parameter) => canExecute();
+        public bool CanExecute(object? parameter)
+        {
+            return canExecute?.Invoke() ?? true;
+        }
         public void Execute(object? parameter) => execute();
         public void NotifyCanExecuteChanged() => CanExecuteChanged?.Invoke(this, EventArgs.Empty);
     }

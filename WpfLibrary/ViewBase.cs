@@ -8,7 +8,7 @@ using ViewModel;
 
 namespace WpfLibrary
 {
-    public abstract class ViewBase: Window
+    public class ViewBase: Window
     {
         public void Attach(ViewModelBase viewModel)
         {
