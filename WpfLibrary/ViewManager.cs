@@ -34,6 +34,11 @@ namespace WpfLibrary
                 view = new ResultWindow();
                 modal = true;
             }
+            else if (viewModel is BasketViewModel)
+            {
+                view = new ResultWindow();
+                modal = true;
+            }
             else
             {
                 throw new InvalidOperationException("Для этой ViewModel не зарегистрировано представление.");

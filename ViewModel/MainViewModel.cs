@@ -44,6 +44,7 @@ namespace ViewModel
         public RelayCommand ShowAllCommand { get; }
         public RelayCommand GroupByGenreCommand { get; }
         public RelayCommand ShowBasketCommand { get; }
+        public RelayCommand ClearBasketCommand { get; }
 
         public event Action<BookDTO?>? EditRequested;
         public event Action<BusketDTO>? BasketRequested;
@@ -61,6 +62,8 @@ namespace ViewModel
             ShowAllCommand = new RelayCommand(LoadBooks);
             GroupByGenreCommand = new RelayCommand(LoadGroups);
             ShowBasketCommand = new RelayCommand(() => BasketRequested?.Invoke(model.GetBasket()));
+            ClearBasketCommand = new RelayCommand(() => model.ClearBasket());
+
 
             model.BooksChanged += OnBooksChanged;
             model.BasketChanged += OnBasketChanged;

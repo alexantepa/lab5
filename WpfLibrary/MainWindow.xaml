@@ -30,7 +30,7 @@
             <Button Content="В корзину" Command="{Binding AddToBasketCommand}" Margin="5"/>
             <Button Content="Сортировка по цене" Command="{Binding SortByPriceCommand}" Margin="5"/>
             <Button Content="Группировка по жанрам" Command="{Binding GroupByGenreCommand}" Margin="5"/>
-            <Button Content="Корзина" Command="{Binding ViewBasketCommand}" Margin="5"/>
+            <Button Content="Корзина" Command="{Binding ShowBasketCommand}" Margin="5"/>
             <Button Content="Очистить корзину" Command="{Binding ClearBasketCommand}" Margin="5"/>
             <Button Content="Закрыть" Command="{Binding CloseCommand}" Margin="5"/>
         </WrapPanel>
