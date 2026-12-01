@@ -29,7 +29,7 @@ namespace WpfLibrary
                 view = new BookEditWindow();
                 modal = true;
             }
-            else if (viewModel is BasketViewModel)
+            else if (viewModel is ResultViewModel)
             {
                 view = new ResultWindow();
                 modal = true;

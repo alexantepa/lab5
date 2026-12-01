@@ -18,8 +18,11 @@ namespace ViewModel
         public void Start()
         {
             MainViewModel main = new(model);
+
             main.EditRequested += OpenBookEditor;
             main.BasketRequested += OpenBasket;
+            main.GroupResultRequested += OpenGroupResult;
+
             ViewModelReady?.Invoke(main);
         }
 
@@ -32,6 +35,12 @@ namespace ViewModel
         private void OpenBasket(BusketDTO basket)
         {
             BasketViewModel viewModel = new(model, basket);
+            ViewModelReady?.Invoke(viewModel);
+        }
+
+        private void OpenGroupResult(string result)
+        {
+            ResultViewModel viewModel = new(result);
             ViewModelReady?.Invoke(viewModel);
         }
     }

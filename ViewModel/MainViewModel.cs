@@ -47,6 +47,7 @@ namespace ViewModel
 
         public event Action<BookDTO?>? EditRequested;
         public event Action<BusketDTO>? BasketRequested;
+        public event Action<string>? GroupResultRequested;
 
         public MainViewModel(IModel model)
         {
@@ -108,17 +109,25 @@ namespace ViewModel
 
         private void LoadGroups()
         {
-            GenreGroups.Clear();
-            foreach (GenreGroupDTO group in model.GroupByGenre())
+            var groups = model.GroupByGenre();
+            var result = new System.Text.StringBuilder();
+
+            foreach (GenreGroupDTO group in groups)
             {
-                GenreGroups.Add(new GenreGroupDTO
+                result.AppendLine($"{group.Genre} ({group.Books.Count} шт.):");
+
+                foreach (BookDTO book in group.Books)
                 {
-                    Genre = group.Genre,
-                    Books = group.Books.ToList()
-                });
+                    result.AppendLine($"{book.Title} — {book.Author}");
+                }
             }
-            IsGrouped = true;
-            OnPropertyChanged(nameof(IsGrouped));
+
+            if (groups.Count == 0)
+            {
+                result.AppendLine("Книги отсутствуют.");
+            }
+
+            GroupResultRequested?.Invoke(result.ToString());
         }
     }
 }
