@@ -15,25 +15,26 @@ namespace WpfLibrary
         private ViewModelManager? viewModelManager;
         private ViewManager? viewManager;
         private AppDbContext? dbContext;
+        private StandardKernel? kernel;
 
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
-            using (var kernel = new StandardKernel(new SimpleConfigModule()))
-            {
-                IModel model = kernel.Get<IModel>();
+            kernel = new StandardKernel(new SimpleConfigModule());
+            
+            IModel model = kernel.Get<IModel>();
 
-                viewManager = new ViewManager();
-                viewModelManager = new ViewModelManager(model);
-                viewModelManager.ViewModelReady += viewManager.Show;
-                viewModelManager.Start();
-            }
+            viewManager = new ViewManager();
+            viewModelManager = new ViewModelManager(model);
+            viewModelManager.ViewModelReady += viewManager.Show;
+            viewModelManager.Start();
+            
         }
 
         protected override void OnExit(ExitEventArgs e)
         {
-            dbContext?.Dispose();
+            kernel?.Dispose();
             base.OnExit(e);
         }
     }
